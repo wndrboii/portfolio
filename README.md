@@ -22,6 +22,11 @@ This repository collects my work in two areas: **graphic design** and **IT / pro
 
 ## Graphic design highlights
 
+<img src="graphics/game-marketing-cleversan/summer-sale-clouds.jpg" width="100%">
+
+<p>
+<img src="graphics/game-marketing-cleversan/fmw-soundtrack-sale-wide.jpg" width="100%">
+</p>
 <p>
 <img src="graphics/game-marketing-cleversan/fm18-brewing-big-sale.jpg" width="49%">
 <img src="graphics/game-marketing-cleversan/summer-sale-neo.jpg" width="49%">
