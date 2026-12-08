@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Responsive Design Example</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div id="result" style="margin:20px 50px;">Szerokość okna: </div>
+	<header>
+		<img src="12.png" alt="Example Image">
+		<nav>
+			<ul class="menu">
+				<li><a href="https://imul.math.uni.lodz.pl/~marekbad/gwsi">Home</a></li>
+				<li><a href="#">About</a></li>
+				<li><a href="#">Services</a></li>
+				<li><a href="#">Contact</a></li>
+			</ul>
+		</nav>
+	</header>
+    <script>
+        function displayWindowSize(){
+        var w = document.documentElement.clientWidth;
+        document.getElementById("result").innerHTML = "Szerokość okna: " + w + "px";
+        }
+        window.addEventListener("resize", displayWindowSize);
+        displayWindowSize();
+        </script>
+	<main>
+		<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum omnis reprehenderit 
+            voluptates accusantium laboriosam incidunt id deserunt minima aliquid vero quis, 
+            aliquam distinctio aperiam a esse qui dolor quisquam quibusdam!</p>
+              <picture>
+                <source media="(min-width: 1200px)" srcset="11.png">
+                <source media="(min-width: 768px)" srcset="12.png">
+                <img src="iij.png" alt="Example Image" style="width:100%; max-height:800px;">
+            </picture>
+
+	</main>
+</body>
+</html>

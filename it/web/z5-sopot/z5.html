@@ -1,0 +1,348 @@
+<html lang="pl">
+
+	<head>
+		<meta charset="UTF-8">
+		<title>Powiat m. Sopot</title>
+        <link rel="icon" type="img/x-icon" href="icon.png">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" type="text/css" href="style.css">
+
+        <script type="text/javascript" src="jquery-1.10.2.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("area").hover(function () {
+                var href = $(this).attr("href");
+                $(href).stop();
+                $(href).fadeIn("fast");
+            }, function () {
+                var href = $(this).attr("href");
+                $(href).stop();
+                $(href).fadeOut("fast");
+            });
+        });
+    </script>
+    <style type="text/css">
+        #area {
+            width: 600px;
+            height: 600px;
+            position: relative;
+        }
+
+        #map_lodz {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        #area li {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            display: none;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 1px dotted black;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            background-color: black;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+
+            position: absolute;
+            z-index: 1;
+            top: 100px;
+            left: 800px;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+        }
+    </style>
+		
+
+	</head>
+
+	<body>
+
+		<div class="menu"> 
+		
+			<ul>
+				<li><a href="#area">Mapa</a></li>
+				<li><a href="#Informacje">Informacje</a></li>
+				<li><a href="#atrakcje">Atrakcje</a></li>
+				
+			</ul>
+		
+			<div class="listek-menu">
+				menu - animacje
+			</div>
+		</div>
+
+        <div class="intro">
+            <div class="video">
+                <video class="video__media" poster="beach/beach_1.jpg" autoplay muted loop></video>
+            </div>
+    
+            <div class="intro__content">
+                <div class="container">
+                    <h1 class="intro__title">Powiat m. Sopot</h1>
+                </div>
+            </div>
+        </div>
+
+
+    
+    <div id="main">
+
+        <!-------------------------------------------->
+        <script type="text/javascript">
+            function openLink(url) {
+                window.open(url, '_blank').focus();
+            }
+        </script>
+        <div id="area">
+            <img id="map_lodz" usemap="#sopot" src="MAP/sopot.png">
+    
+            <ul>
+                <li id="Sopocki"><img src="MAP/image_2023-06-06_19-05-22_0000_Sopocki-Las.png" usemap="#lodz" /></li>
+                <li id="Gręzowo"><img src="MAP/image_2023-06-06_19-05-22_0001_Grezowo.png" usemap="#lodz" /></li>
+                <li id="Osiedle Mickiewicza"><img src="MAP/image_2023-06-06_19-05-22_0002_Osiedle-Mickiewicza.png" usemap="#lodz" /></li>
+                <li id="Przylesie"><img src="MAP/image_2023-06-06_19-05-22_0003_Przylesie.png" usemap="#lodz" /></li>
+                <li id="Brodwino"><img src="MAP/image_2023-06-06_19-05-22_0004_Brodwino.png" usemap="#lodz" /></li>
+                <li id="Kamienny Potok"><img src="MAP/image_2023-06-06_19-05-22_0005_Kamienny-Potok.png" usemap="#lodz" /></li>
+                <li id="Świemirowo"><img src="MAP/image_2023-06-06_19-05-22_0006_Swiemirowo.png" usemap="#lodz" /></li>
+                <li id="Karlikowo"><img src="MAP/image_2023-06-06_19-05-22_0007_Karlikowo.png" usemap="#lodz" /></li>
+                <li id="Zajęcze Wzgórze"><img src="MAP/image_2023-06-06_19-05-22_0008_Zajecze-Wzgorze.png" usemap="#lodz" /></li>
+                <li id="Lisie Wzgórze"><img src="MAP/image_2023-06-06_19-05-22_0009_Lisie-Wzgorze.png" usemap="#lodz" /></li>
+                <li id="Górny Sopot"><img src="MAP/image_2023-06-06_19-05-22_0010_Gorny-Sopot.png" usemap="#lodz" /></li>
+                <li id="Centrum Południe"><img src="MAP/image_2023-06-06_19-05-22_0011_Centrum-Poludnie.png" usemap="#lodz" /></li>
+                <li id="Dolny Sopot – Grunwaldzka "><img src="MAP/image_2023-06-06_19-05-22_0012_Dolny-Sopot---Grunwaldzka.png" usemap="#lodz" /></li>
+                <li id="Dolny Sopot – Haffnera"><img src="MAP/image_2023-06-06_19-05-22_0013_Dolny-Sopot---Haffnera.png" usemap="#lodz" /></li>
+                <li id="Centrum"><img src="MAP/image_2023-06-06_19-05-22_0014_Centrum.png" usemap="#lodz" /></li>
+                <li id="Stawowie"><img src="MAP/image_2023-06-06_19-05-22_0015_Stawowie.png" usemap="#lodz" /></li>
+    
+    
+            </ul>
+
+            <map id="sopot" name="sopot">
+                <div class="tooltip">
+                    <area href="#Sopocki"
+                    onclick="openLink('https://pl.wikipedia.org/w/index.php?title=Sopocki_Las&amp;action=edit&amp;redlink=1')" coords="506,546,482,520,481,502,449,500,415,482,390,496,391,475,355,435,354,424,326,399,305,392,336,389,360,406,393,431,428,446,475,449,460,383,447,386,443,393,409,388,409,382,434,371,439,363,419,360,426,350,417,347,380,354,372,323,356,313,367,307,379,316,383,303,391,309,439,304,443,298,411,287,379,264,402,251,403,261,426,268,419,248,403,234,389,232,363,241,354,258,330,237,318,232,318,215,355,209,366,202,391,204,393,183,367,163,383,146,384,128,335,124,305,109,256,114,252,105,260,91,204,93,209,107,192,167,84,260,93,283,148,310,129,341,138,347,140,355,140,366,157,370,157,383,150,388,154,403,137,411,132,393,106,389,94,438,115,449,118,466,129,483,103,551,173,572,202,567,228,558,265,546,294,553,332,571,354,571,383,558,423,564,472,592,482,590"
+                    shape="poly">
+                    <span class="tooltiptext">Sopocki Las<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Gręzowo"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Le%C5%9Bna_Polana_(Sopot)')" coords="127,345,135,347,140,360,155,369,159,380,149,386,151,400,136,407,135,391,105,385,107,363"
+                    shape="poly">
+                    <span class="tooltiptext">Gręzowo<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Osiedle Mickiewicza"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Osiedle_Mickiewicza_(Sopot)')" coords="443,300,464,298,479,307,481,344,439,360,419,357,426,351,418,347,378,352,370,324,357,314,365,309,381,315,383,302,391,308"
+                    shape="poly">
+                    <span class="tooltiptext">Osiedle Mickiewicza<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Przylesie"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Przylesie_(Sopot)')" coords="420,249,440,246,444,234,394,211,368,202,360,209,319,211,316,227,328,235,353,253,360,243,387,231,406,231"
+                    shape="poly">
+                    <span class="tooltiptext">Przylesie<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Brodwino"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Brodwino')" coords="264,91,255,102,255,111,303,109,332,121,382,125,375,103,352,94,311,75"
+                    shape="poly">
+                    <span class="tooltiptext">Brodwino<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Kamienny Potok"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Kamienny_Potok_(Sopot)')" coords="379,103,381,61,411,39,454,28,465,25,515,7,535,96,503,108,479,99,473,159,384,148"
+                    shape="poly">
+                    <span class="tooltiptext">Kamienny Potok<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Świemirowo"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/%C5%9Awiemirowo')" coords="536,440,555,534,538,537,515,507,483,518,480,502,444,493,418,482,390,492,392,477,355,435,353,423,307,391,332,389,398,436,432,443,472,447,482,450,503,443,519,454"
+                    shape="poly">
+                    <span class="tooltiptext">Świemirowo<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Karlikowo"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Karlikowo_(Sopot)')" coords="534,398,563,541,614,544,639,527,654,539,682,520,743,459,661,351,629,357,619,347"
+                    shape="poly">
+                    <span class="tooltiptext">Karlikowo<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Zajęcze Wzgórze"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Zaj%C4%99cze_Wzg%C3%B3rze_(Sopot)')" coords="534,394,526,332,441,360,437,372,411,381,407,389,437,390,445,385,461,382,477,447,503,439,518,451,533,440"
+                    shape="poly">
+                    <span class="tooltiptext">Zajęcze Wzgórze<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Lisie Wzgórze"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Lisie_Wzg%C3%B3rze')" coords="395,177,395,210,444,231,471,207,501,219,477,165,383,149,364,163"
+                    shape="poly">
+                    <span class="tooltiptext">Lisie Wzgórze<br>
+                        
+                    </span>
+                </div>
+
+
+                <div class="tooltip">
+                    <area href="#Górny Sopot"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/G%C3%B3rny_Sopot')" coords="447,234,473,208,499,223,524,328,479,344,481,308,464,295,448,297,402,283,379,263,397,254,402,261,425,271,422,255,441,247"
+                    shape="poly">
+                    <span class="tooltiptext">Górny Sopot<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Centrum Południe"
+                    onclick="openLink('https://pl.wikipedia.org/w/index.php?title=Centrum_Po%C5%82udnie_(sopot)&amp;action=edit&amp;redlink=1')" coords="523,315,558,311,558,328,581,363,535,389"
+                    shape="poly">
+                    <span class="tooltiptext">Centrum Południe<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Dolny Sopot – Grunwaldzka"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Dolny_Sopot')" coords="558,304,576,291,591,293,604,288,612,293,622,288,658,347,627,353,619,347,581,361,558,328"
+                    shape="poly">
+                    <span class="tooltiptext">Dolny Sopot – Grunwaldzka<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Dolny Sopot – Haffnera"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Dolny_Sopot')" coords="567,241,562,225,581,215,533,103,495,112,479,102,478,158,499,219,508,261,527,259,536,267,550,258,552,248"
+                    shape="poly">
+                    <span class="tooltiptext">Dolny Sopot – Haffnera<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Centrum"
+                    onclick="openLink('https://pl.wikipedia.org/w/index.php?title=Centrum_Sopotu&amp;action=edit&amp;redlink=1')" coords="563,227,584,218,599,232,647,207,647,214,643,223,621,228,607,237,604,254,611,275,615,285,604,287,579,290,559,303,521,313,510,263,533,265,551,249,571,244"
+                    shape="poly">
+                    <span class="tooltiptext">Centrum<br>
+                        
+                    </span>
+                </div>
+
+                <div class="tooltip">
+                    <area href="#Stawowie"
+                    onclick="openLink('https://pl.wikipedia.org/w/index.php?title=Stawowie_(Sopot)&amp;action=edit&amp;redlink=1')" coords="484,520,513,513,534,539,506,545"
+                    shape="poly">
+                    <span class="tooltiptext">Stawowie<br>
+                        
+                    </span>
+                </div>
+            </map>
+        </div>
+            <!-------------------------------------------->
+            <section id = "Informacje">
+                <h1>Informacje o Sopocie</h1>
+
+                <h2>O Sopocie</h2>
+                <p>Sopot to urokliwe miasto położone nad Morzem Bałtyckim w północnej Polsce. Jest znany nie tylko ze swoich pięknych plaż i kurortowych atrakcji, ale również jako miejsce o bogatej historii, kulturze i festiwalach. To popularne miejsce zarówno dla turystów, jak i dla lokalnej społeczności.</p>
+            
+                <h2>Naselenie</h2>
+                <p>Sopot jest jednym z najbardziej zaludnionych miast w Polsce. Według danych z ostatniego spisu ludności, populacja Sopotu wynosi około XXXX tysięcy mieszkańców. Jest to miasto, które przyciąga mieszkańców z różnych regionów Polski i zagranicy ze względu na swoje atrakcje i możliwości rozwoju.</p>
+            
+                <h2>Historia</h2>
+                <p>Historia Sopotu sięga starożytności, ale to w XIX wieku miasto zaczęło się rozwijać jako popularny kurort. W tamtych czasach Sopot przyciągał elitę artystyczną i polityczną, a jego reputacja jako miejsca elegancji i wypoczynku trwa do dziś. Odwiedzając Sopot, można odkryć ślady przeszłości, od historycznych wille po unikalne zabytki architektury.</p>
+                <h2>Gastronomia</h2>
+                <p>Sopot oferuje bogatą scenę gastronomiczną. Można tu znaleźć restauracje serwujące tradycyjne polskie dania, jak również lokale z kuchnią międzynarodową. Nie brakuje również przytulnych kawiarni, gdzie można skosztować wyśmienitej kawy i domowych wypieków.</p>
+            
+                <h2>Zakwaterowanie</h2>
+                <p>W Sopocie znajduje się wiele różnorodnych opcji zakwaterowania, które zaspokoją potrzeby każdego turysty. Możesz wybrać spośród luksusowych hoteli, przytulnych pensjonatów, apartamentów czy też wynająć mieszkanie na czas pobytu. Pamiętaj jednak o wcześniejszej rezerwacji, szczególnie w sezonie letnim, gdy miasto jest najbardziej oblegane przez turystów.</p>
+
+            </section>
+            
+          
+            
+        <section id="atrakcje">
+            <h1>Atrakcje turystyczne w Sopocie</h1>
+            <p>Tu znajdziesz informacje o najważniejszych atrakcjach turystycznych w Sopocie.</p>
+            <div class="atrakcje-grid">
+                <div class="atrakcja">
+                    <img src="beach/beach_1.jpg" alt="Atrakcja 1">
+                    <h2>Sopot Beach</h2>
+                    <p>Najlepszy czas na przybycie do nadmorskich kurortów w Polsce to najgorętsze miesiące lata, od lipca do sierpnia.</p>
+                </div>
+                <div class="atrakcja">
+                    <img src="beach/beach_2.jpg" alt="Atrakcja 2">
+                    <h2>Krzywy Domek</h2>
+                    <p>Jeden z najciekawszych przykładów śmiałej współczesnej architektury.</p>
+                </div>
+                <div class="atrakcja">
+                    <img src="beach/beach_3.jpg" alt="Atrakcja 3">
+                    <h2>Molo i marina</h2>
+                    <p>Najdłuższy w Europie drewniany pomost wcina się w morze na długość ponad 511 m. Powstały w latach 20. XIX wieku jest wizytówką Sopotu.</p>
+                </div>
+            </div>
+        </section>
+        
+        </section>
+        
+        
+            
+
+      
+
+<footer>
+    <div class="copyright">
+       <p>
+        copyright © 2022 2023
+       </p>
+    </div>
+    
+</footer>  
+
+
+</body>
+	
+</html>

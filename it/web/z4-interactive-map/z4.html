@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bahdan Sakalouski</title>
+
+    <script type="text/javascript" src="jquery-1.10.2.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("area").hover(function () {
+                var href = $(this).attr("href");
+                $(href).stop();
+                $(href).fadeIn("fast");
+            }, function () {
+                var href = $(this).attr("href");
+                $(href).stop();
+                $(href).fadeOut("fast");
+            });
+        });
+    </script>
+
+    <style type="text/css">
+        #area {
+            width: 600px;
+            height: 600px;
+            position: relative;
+        }
+
+        #map_lodz {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        #area li {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            display: none;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 1px dotted black;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            background-color: black;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+
+            position: absolute;
+            z-index: 1;
+            top: 100px;
+            left: 800px;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <script type="text/javascript">
+        function openLink(url) {
+            window.open(url, '_blank').focus();
+        }
+    </script>
+    <div id="area">
+        <img id="map_lodz" usemap="#lodz" src="MAP/_0021_Background.png">
+
+        <ul>
+            <li id="lowicki"><img src="MAP/lowicki.png" usemap="#lodz" /></li>
+            <li id="skierniewicki"><img src="MAP/skierniewicki.png" usemap="#lodz" /></li>
+            <li id="rawski"><img src="MAP/Rawski.png" usemap="#lodz" /></li>
+            <li id="tomaszowski"><img src="MAP/Tomaszowski.png" usemap="#lodz" /></li>
+            <li id="opoczynski"><img src="MAP/Opoczynski.png" usemap="#lodz" /></li>
+            <li id="piotrkowski"><img src="MAP/Piotrkowski.png" usemap="#lodz" /></li>
+            <li id="radomszczanski"><img src="MAP/Radomszczanski2.png" usemap="#lodz" /></li>
+            <li id="belchatowski"><img src="MAP/belchatowski.png" usemap="#lodz" /></li>
+            <li id="pajeczanski"><img src="MAP/pajeczanski2.png" usemap="#lodz" /></li>
+            <li id="wielunski"><img src="MAP/wielunski.png" usemap="#lodz" /></li>
+            <li id="wieruszowski"><img src="MAP/wieruszowski.png" usemap="#lodz" /></li>
+            <li id="sieradzki"><img src="MAP/sieradzki.png" usemap="#lodz" /></li>
+            <li id="zdunskowolski"><img src="MAP/zdunskowolski.png" usemap="#lodz" /></li>
+            <li id="poddebicki"><img src="MAP/poddebicki.png" usemap="#lodz" /></li>
+            <li id="leczycki"><img src="MAP/leczycki.png" usemap="#lodz" /></li>
+            <li id="kutnowski"><img src="MAP/kutnowski.png" usemap="#lodz" /></li>
+            <li id="zgierski"><img src="MAP/zgierski.png" usemap="#lodz" /></li>
+            <li id="lodzki"><img src="MAP/lodzki.png" usemap="#lodz" /></li>
+            <li id="pabianicki"><img src="MAP/pabianicki.png" usemap="#lodz" /></li>
+            <li id="brzezinski"><img src="MAP/brzezinski.png" usemap="#lodz" /></li>
+            <li id="laski"><img src="MAP/laski.png" usemap="#lodz" /></li>
+
+
+        </ul>
+        <map id="lodz" name="lodz">
+            <div class="tooltip">
+                <area href="#radomszczanski"
+				onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_radomszcza%C5%84ski')" coords="445,677,445,669,459,665,468,637,481,615,482,594,485,581,494,580,499,589,501,595,506,601,515,610,521,618,526,619,527,607,533,599,537,591,531,583,523,581,519,567,518,556,519,541,526,537,525,530,515,531,503,526,497,537,494,552,487,559,474,554,466,549,456,550,450,544,450,534,439,531,432,541,421,542,411,542,405,530,400,515,397,506,397,498,386,493,379,490,369,497,365,506,361,515,361,521,365,524,352,530,341,530,334,537,322,538,320,546,325,550,326,555,327,565,320,568,317,580,315,587,322,592,333,589,347,590,350,594,350,605,358,607,368,610,371,618,375,631,376,642,383,654,390,658,406,654,414,650,424,652,431,658"
+				shape="poly">
+                <span class="tooltiptext">Radomszczański powiat<br>
+                    <p>Ogółem: 108615</p>
+                    <p>Męzczyżni: 53228</p>
+                    <p>Kobiety: 55387</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 1,01%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area href="#pajeczanski"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_paj%C4%99cza%C5%84ski')" target="_blank"
+                    alt="Pajeczno" title="Pajeczno"
+                    coords="321,595,322,602,324,618,313,618,300,616,289,610,286,604,272,596,264,598,256,594,249,586,237,582,226,581,216,585,209,585,197,587,199,578,192,567,198,557,197,545,203,541,212,541,207,524,203,517,201,505,212,501,217,503,221,495,230,492,240,488,248,489,258,493,265,495,270,492,277,486,280,499,280,509,288,510,293,514,297,501,304,504,306,513,311,517,317,525,323,525,333,530,333,536,318,540,319,546,319,552,325,556,325,564,319,568,315,583,314,589"
+                    shape="poly">
+                <span class="tooltiptext">Pajęczański powiat<br>
+                    <p>Ogółem: 49349</p>
+                    <p>Męzczyżni: 24486</p>
+                    <p>Kobiety: 24863</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,98%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area href="#wielunski" onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_wielu%C5%84ski')"
+                    target="_blank" alt="Wielun" title="Wielun"
+                    coords="195,587,184,587,176,588,168,586,158,580,149,573,146,566,144,557,134,555,131,562,127,570,120,569,116,563,104,564,95,564,88,543,92,525,93,500,103,492,107,481,117,473,125,483,126,476,135,466,142,449,159,449,166,456,174,459,182,461,197,461,206,456,201,444,207,437,213,439,226,448,230,460,225,469,225,479,222,488,218,497,210,500,201,504,199,511,206,529,210,538,198,540,196,556,195,561,193,568,196,579"
+                    shape="poly">
+                <span class="tooltiptext">Wieluński powiat<br>
+                    <p>Ogółem: 73659</p>
+                    <p>Męzczyżni: 35988</p>
+                    <p>Kobiety: 37671</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,74%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area href="#wieruszowski" onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_wieruszowski')"
+                    target="_blank" alt="Wieruszow" title="Wieruszow"
+                    coords="90,562,66,551,50,548,42,534,34,519,26,496,17,485,14,468,18,462,38,460,42,451,55,450,62,436,61,424,70,421,82,427,90,433,94,449,106,445,133,444,134,449,143,457,136,466,130,479,117,475,110,482,98,495,95,519,92,548"
+                    shape="poly">
+                <span class="tooltiptext">Wieruszowski powiat<br>
+                    <p>Ogółem: 41671</p>
+                    <p>Męzczyżni: 20617</p>
+                    <p>Kobiety: 21054</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,53%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area href="#opoczynski" onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_opoczy%C5%84ski')"
+                    target="_blank" alt="Opoczno" title="Opoczno"
+                    coords="522,526,540,526,554,528,568,522,586,516,587,498,595,501,605,502,616,500,623,501,621,489,616,476,628,458,630,438,642,428,644,418,652,410,651,392,636,390,635,363,627,359,615,370,598,373,596,385,586,390,585,398,566,405,566,412,546,418,544,411,536,414,530,420,511,428,506,424,485,442,497,454,501,462,510,462,519,472,529,498,522,511,520,517"
+                    shape="poly">
+                <span class="tooltiptext">Opoczyński powiat<br>
+                    <p>Ogółem: 72960</p>
+                    <p>Męzczyżni: 36084</p>
+                    <p>Kobiety: 36876</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,88%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area href="#piotrkowski" onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_piotrkowski')"
+                    target="_blank" alt="Piotrkow" title="Piotrkow"
+                    coords="518,528,520,516,532,504,520,476,511,466,497,464,480,444,507,426,502,414,496,403,487,395,492,384,478,367,473,382,463,384,456,379,444,371,441,347,425,344,416,348,420,359,412,368,418,375,416,388,413,395,400,396,391,390,380,387,371,389,369,395,378,398,377,404,371,409,373,420,381,424,380,438,380,448,382,455,390,456,382,464,382,474,380,490,386,496,399,500,402,515,404,528,412,543,431,544,440,534,449,534,452,548,468,552,485,561,492,555,498,542,503,531"
+                    shape="poly">
+                <span class="tooltiptext">Piotrkowski powiat<br>
+                    <p>Ogółem: 90571</p>
+                    <p>Męzczyżni: 44646</p>
+                    <p>Kobiety: 45925</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,51%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Belchatow" title="Belchatow" href="#belchatowski"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_be%C5%82chatowski')"
+                    coords="330,383,370,389,378,395,372,409,379,422,382,433,386,453,390,455,384,459,380,488,370,496,362,509,360,522,354,529,343,530,335,534,329,524,322,523,311,509,302,502,298,513,287,508,282,487,266,491,244,486,228,493,228,483,229,474,228,465,231,459,244,457,248,461,256,461,267,463,272,462,276,456,271,435,276,433,279,417,292,409,304,408,315,407,319,397"
+                    shape="poly">
+                <span class="tooltiptext">Bełchatowski powiat<br>
+                    <p>Ogółem: 109588</p>
+                    <p>Męzczyżni: 53544</p>
+                    <p>Kobiety: 56044</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,58%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Lask" title="Lask" href="#laski"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_%C5%82aski')"
+                    coords="329,381,324,370,312,365,308,351,299,342,309,330,311,320,294,293,278,292,281,297,284,311,279,320,273,327,267,332,266,349,272,359,268,370,254,387,245,400,245,410,238,415,229,415,218,428,213,433,221,443,230,454,241,457,253,459,269,464,276,460,272,432,281,431,283,415,299,412,317,408,326,390"
+                    shape="poly">
+                <span class="tooltiptext">Łaski powiat<br>
+                    <p>Ogółem: 49159</p>
+                    <p>Męzczyżni: 23903</p>
+                    <p>Kobiety: 25256</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,39%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Zdunska" title="Zdunska" href="#zdunskowolski"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_zdu%C5%84skowolski')"
+                    coords="226,401,219,382,209,377,223,362,219,334,208,330,211,319,217,316,219,302,231,294,238,292,247,292,257,288,269,288,275,294,280,309,279,317,269,327,264,334,263,348,268,358,268,366,256,380,246,390,243,402,242,414,227,410"
+                    shape="poly">
+                <span class="tooltiptext">Zduńskowolski powiat<br>
+                    <p>Ogółem: 64213</p>
+                    <p>Męzczyżni: 31075</p>
+                    <p>Kobiety: 33138</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,77%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area href="#sieradzki" onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_sieradzki')"
+                    target="_blank" alt="Sieradz" title="Sieradz"
+                    coords="222,412,223,392,211,381,214,366,219,362,220,349,212,335,207,330,213,317,219,306,197,289,193,296,171,294,169,283,175,270,175,262,160,255,139,255,132,254,127,264,119,269,119,278,115,286,117,292,116,303,105,316,104,326,103,339,99,350,101,354,106,364,102,374,103,386,107,399,103,413,99,420,93,426,87,433,89,440,93,444,107,442,125,440,141,450,158,448,164,451,169,455,186,460,201,458,200,442,211,435"
+                    shape="poly">
+                <span class="tooltiptext">Sieradzki powiat<br>
+                    <p>Ogółem: 113195</p>
+                    <p>Męzczyżni: 55259</p>
+                    <p>Kobiety: 57936</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,84%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area href="#tomaszowski"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_tomaszowski_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)')"
+                    target="_blank" alt="Tomaszow" title="Tomaszow"
+					coords="625,355,622,339,611,339,599,334,586,324,582,310,567,308,555,314,544,298,533,290,515,287,512,296,503,306,496,323,487,332,478,314,466,312,447,314,443,328,443,335,443,342,442,360,447,368,452,378,462,383,470,383,473,370,483,375,490,383,493,394,498,410,503,416,511,428,531,420,537,411,546,416,561,416,567,404,583,404,587,392,593,388,596,376,617,372"
+                    shape="poly">
+                <span class="tooltiptext">Tomaszowski powiat<br>
+                    <p>Ogółem: 112303</p>
+                    <p>Męzczyżni: 53656</p>
+                    <p>Kobiety: 58647</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,98%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Lodz" title="Lodz" href="#lodzki"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_%C5%82%C3%B3dzki')"
+                    coords="496,320,503,305,513,295,495,296,498,289,490,280,474,282,461,287,449,292,436,295,420,292,429,287,429,275,430,256,421,246,413,255,399,255,389,254,378,252,364,259,355,259,350,268,348,273,350,285,352,296,352,307,357,316,368,318,373,323,372,345,373,355,380,363,383,371,385,384,393,390,407,397,413,397,418,376,413,369,421,360,418,348,425,346,442,347,448,313,476,312,485,325,490,329"
+                    shape="poly">
+                <span class="tooltiptext">Łódzki powiat<br>
+                    <p>Ogółem: 2394946</p>
+                    <p>Męzczyżni: 1141072</p>
+                    <p>Kobiety: 1253874</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,87%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Pabianice" title="Pabianice" href="#pabianicki"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_pabianicki')"
+					coords="380,378,371,384,359,382,327,378,326,369,311,362,311,354,303,340,309,327,309,315,298,296,278,286,260,276,256,264,270,257,275,260,281,264,298,258,307,272,317,274,323,282,334,286,341,281,346,273,350,293,346,302,348,310,358,314,370,325,370,334,367,347,374,360,378,368"
+                    shape="poly">
+                <span class="tooltiptext">Pabianicki powiat<br>
+                    <p>Ogółem: 119751</p>
+                    <p>Męzczyżni: 56520</p>
+                    <p>Kobiety: 63231</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,26%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Rawa" title="Rawa" href="#rawski"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_rawski')"
+                    coords="618,335,620,324,634,320,646,317,654,318,658,322,674,324,684,326,691,309,688,300,674,297,671,288,666,272,666,262,673,258,670,246,667,237,646,230,642,239,632,242,618,243,605,241,599,248,569,248,550,255,546,262,562,270,564,282,557,287,551,291,542,298,551,306,569,306,580,308,583,315,588,322,595,329,609,332"
+                    shape="poly">
+                <span class="tooltiptext">Rawski powiat<br>
+                    <p>Ogółem: 46749</p>
+                    <p>Męzczyżni: 23027</p>
+                    <p>Kobiety: 23722</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,91%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Skierniewice" title="Skierniewice" href="#skierniewicki"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_skierniewicki')"
+                    coords="560,278,543,261,555,247,568,245,576,248,587,248,597,249,603,238,611,243,637,239,643,238,639,230,635,215,625,214,615,211,608,218,599,218,590,218,583,214,578,208,580,198,585,195,578,189,568,173,575,166,579,153,578,138,567,135,560,131,542,121,540,129,540,137,541,148,540,157,546,164,539,173,532,177,527,185,506,191,493,200,493,209,493,222,486,228,486,234,487,242,503,250,509,251,514,261,516,269,513,282,523,284,529,285,542,292,552,288"
+                    shape="poly">
+                <span class="tooltiptext">Skierniewicki powiat<br>
+                    <p>Ogółem: 37879</p>
+                    <p>Męzczyżni: 18873</p>
+                    <p>Kobiety: 19006</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,64%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Brzeziny" title="Brzeziny" href="#brzezinski"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_brzezi%C5%84ski')"
+                    coords="516,284,510,294,492,294,498,288,487,281,472,281,463,285,453,290,440,289,427,294,431,278,429,266,429,251,439,241,435,231,435,222,440,216,447,213,457,210,471,207,478,222,481,231,489,243,494,250,501,251,508,254,515,258"
+                    shape="poly">
+                <span class="tooltiptext">Brzeziński powiat<br>
+                    <p>Ogółem: 30374</p>
+                    <p>Męzczyżni: 14656</p>
+                    <p>Kobiety: 15718</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,27%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Zgierz" title="Zgierz" href="#zgierski"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_zgierski')"
+                    coords="471,204,465,195,443,182,444,172,424,173,405,171,396,176,386,176,380,190,371,184,356,184,352,171,340,175,333,172,316,176,291,182,291,204,295,220,306,223,307,236,299,236,297,248,302,261,310,266,316,265,317,275,325,277,331,278,339,276,340,264,358,253,384,247,392,253,403,253,410,250,415,243,425,246,435,245,435,237,433,219"
+                    shape="poly">
+                <span class="tooltiptext">Zgierski powiat<br>
+                    <p>Ogółem: 167019</p>
+                    <p>Męzczyżni: 79696</p>
+                    <p>Kobiety: 87323</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,42%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area href="#poddebicki" onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_podd%C4%99bicki')"
+                    target="_blank" alt="Poddebice" title="Poddebice"
+                    coords="291,254,299,238,306,235,308,223,291,224,290,194,286,188,276,186,264,186,252,179,241,181,231,188,226,174,219,167,211,162,202,162,193,158,183,161,187,173,190,181,187,202,194,210,199,220,193,236,171,262,167,283,168,294,190,293,195,288,211,302,223,296,237,293,250,290,259,283,271,286,259,276,257,262,269,258,278,262"
+                    shape="poly">
+                <span class="tooltiptext">Poddębicki powiat<br>
+                    <p>Ogółem: 39746</p>
+                    <p>Męzczyżni: 19626</p>
+                    <p>Kobiety: 20120</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 0,73%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Lowicz" title="Lowicz" href="#lowicki"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_%C5%82owicki')"
+                    coords="540,120,530,106,528,85,506,77,506,70,487,60,480,73,467,70,460,77,451,85,445,94,438,106,442,114,438,118,436,126,429,130,419,133,411,138,390,130,391,139,395,154,395,166,398,171,402,175,411,175,416,175,427,175,438,171,441,175,444,181,451,190,466,195,468,203,471,214,476,222,488,225,490,218,491,204,501,194,513,190,527,186,533,176,537,171,546,164,541,152,538,141,538,130"
+                    shape="poly">
+                <span class="tooltiptext">Łowicki powiat<br>
+                    <p>Ogółem: 75109</p>
+                    <p>Męzczyżni: 36336</p>
+                    <p>Kobiety: 38773</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 1,03%</p>
+                </span>
+			</div>
+
+			<div class="tooltip">
+                <area target="_blank" alt="Kutno" title="Kutno" href="#kutnowski"
+                    onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_kutnowski')"
+                    coords="451,82,443,72,428,80,420,75,413,67,390,58,385,49,377,45,361,47,345,42,337,35,335,18,328,22,327,30,320,38,306,41,295,45,289,40,271,48,271,57,274,62,270,72,279,75,284,76,286,85,282,90,284,102,295,104,303,106,307,112,316,112,322,114,327,118,339,119,347,127,351,138,359,141,368,139,379,134,389,132,396,128,407,137,421,131,435,126,439,114,439,103"
+                    shape="poly">
+                <span class="tooltiptext">Kutnowski powiat<br>
+                    <p>Ogółem: 92544</p>
+                    <p>Męzczyżni: 44401</p>
+                    <p>Kobiety: 48143</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 1,21%</p>
+                </span>
+            </div>
+
+			<div class="tooltip">
+                <area href="#leczycki" onclick="openLink('https://pl.wikipedia.org/wiki/Powiat_%C5%82%C4%99czycki')"
+                    target="_blank" alt="Leczyca" title="Leczyca"
+                   coords="273,101,265,99,255,103,240,104,240,115,239,128,245,134,245,143,243,158,228,159,220,161,228,170,231,185,240,186,248,178,262,181,273,184,292,188,312,175,318,175,335,171,339,178,351,171,355,183,368,182,374,187,383,178,399,172,391,164,394,149,392,134,383,132,375,135,365,140,357,142,349,134,345,124,338,116,331,119,323,115,315,110,308,110,299,107,291,101"
+                    shape="poly">
+                <span class="tooltiptext">Łęczycki powiat<br>
+                    <p>Ogółem: 47438</p>
+                    <p>Męzczyżni: 23103</p>
+                    <p>Kobiety: 24335</p>
+                    <p>Procentowa zmiana liczby ludności w porównaniu do roku 2020: 1,18%</p>
+                </span>
+            </div>
+
+        </map>
+    </div>
+</body>
+
+</html>
+
+
+
+<!-- Image Map Generated by http://www.image-map.net/ -->
+<img src="wojewodztwo-lodzkie-miasta-powiaty.jpg" usemap="#image-map">
+
+<map name="image-map">
+    <area target="" alt="poddębicki" title="poddębicki" href="https://pl.wikipedia.org/wiki/Powiat_podd%C4%99bicki" coords="291,254,299,238,306,235,308,223,291,224,290,194,286,188,276,186,264,186,252,179,241,181,231,188,226,174,219,167,211,162,202,162,193,158,183,161,187,173,190,181,187,202,194,210,199,220,193,236,171,262,167,283,168,294,190,293,195,288,211,302,223,296,237,293,250,290,259,283,271,286,259,276,257,262,269,258,278,262" shape="poly">
+    <area target="" alt="łowicki" title="łowicki" href="https://pl.wikipedia.org/wiki/Powiat_%C5%82owicki" coords="540,120,530,106,528,85,506,77,506,70,487,60,480,73,467,70,460,77,451,85,445,94,438,106,442,114,438,118,436,126,429,130,419,133,411,138,390,130,391,139,395,154,395,166,398,171,402,175,411,175,416,175,427,175,438,171,441,175,444,181,451,190,466,195,468,203,471,214,476,222,488,225,490,218,491,204,501,194,513,190,527,186,533,176,537,171,546,164,541,152,538,141,538,130" shape="poly">
+    <area target="" alt="kutnowski" title="kutnowski" href="https://pl.wikipedia.org/wiki/Powiat_kutnowski" coords="451,82,443,72,428,80,420,75,413,67,390,58,385,49,377,45,361,47,345,42,337,35,335,18,328,22,327,30,320,38,306,41,295,45,289,40,271,48,271,57,274,62,270,72,279,75,284,76,286,85,282,90,284,102,295,104,303,106,307,112,316,112,322,114,327,118,339,119,347,127,351,138,359,141,368,139,379,134,389,132,396,128,407,137,421,131,435,126,439,114,439,103" shape="poly">
+    <area target="" alt="łęczycki" title="łęczycki" href="https://pl.wikipedia.org/wiki/Powiat_%C5%82%C4%99czycki" coords="273,101,265,99,255,103,240,104,240,115,239,128,245,134,245,143,243,158,228,159,220,161,228,170,231,185,240,186,248,178,262,181,273,184,292,188,312,175,318,175,335,171,339,178,351,171,355,183,368,182,374,187,383,178,399,172,391,164,394,149,392,134,383,132,375,135,365,140,357,142,349,134,345,124,338,116,331,119,323,115,315,110,308,110,299,107,291,101" shape="poly">
+</map>
